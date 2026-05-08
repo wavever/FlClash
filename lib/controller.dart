@@ -700,6 +700,16 @@ extension SetupControllerExt on AppController {
       rawConfig = await globalState.handleEvaluate(scriptContent!, rawConfig);
     }
     final directory = await appPath.profilesPath;
+    final regionGroupConfig = _ref.read(regionGroupSettingProvider);
+    final List<VM2<int, String>> otherProfiles = [];
+    if (regionGroupConfig.enabled) {
+      final allProfiles = _ref.read(profilesProvider);
+      for (final p in allProfiles) {
+        if (p.id != profileId) {
+          otherProfiles.add(VM2(p.id, p.realLabel));
+        }
+      }
+    }
     final res = makeRealProfileTask(
       MakeRealProfileState(
         profilesPath: directory,
@@ -710,6 +720,8 @@ extension SetupControllerExt on AppController {
         appendSystemDns: appendSystemDns,
         addedRules: addedRules,
         defaultUA: defaultUA,
+        regionGroupConfig: regionGroupConfig.enabled ? regionGroupConfig : null,
+        otherProfiles: otherProfiles,
       ),
     );
     return res;

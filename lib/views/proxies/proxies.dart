@@ -9,6 +9,7 @@ import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'region_setting.dart';
 import 'setting.dart';
 import 'tab.dart';
 
@@ -76,6 +77,23 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
                   );
                 },
               ),
+            PopupMenuItemData(
+              icon: Icons.public,
+              label: appLocalizations.regionGroups,
+              onPressed: () {
+                showSheet(
+                  context: context,
+                  props: SheetProps(isScrollControlled: true),
+                  builder: (_, type) {
+                    return AdaptiveSheetScaffold(
+                      type: type,
+                      body: const RegionGroupSettingView(),
+                      title: appLocalizations.regionGroups,
+                    );
+                  },
+                );
+              },
+            ),
           ],
         ),
       ),

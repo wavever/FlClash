@@ -3748,6 +3748,46 @@ class AppLocalizations {
   String get delayTest {
     return Intl.message('Delay Test', name: 'delayTest', desc: '', args: []);
   }
+
+  /// `Region groups`
+  String get regionGroups {
+    return Intl.message(
+      'Region groups',
+      name: 'regionGroups',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enable region groups`
+  String get regionGroupsEnable {
+    return Intl.message(
+      'Enable region groups',
+      name: 'regionGroupsEnable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failover type`
+  String get regionGroupType {
+    return Intl.message(
+      'Failover type',
+      name: 'regionGroupType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Available regions`
+  String get availableRegions {
+    return Intl.message(
+      'Available regions',
+      name: 'availableRegions',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

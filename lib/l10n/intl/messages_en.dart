@@ -861,5 +861,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "years": MessageLookupByLibrary.simpleMessage("Years"),
     "yearsAgo": m14,
     "zh_CN": MessageLookupByLibrary.simpleMessage("Simplified Chinese"),
+    "regionGroups": MessageLookupByLibrary.simpleMessage("Region groups"),
+    "regionGroupsEnable": MessageLookupByLibrary.simpleMessage(
+      "Enable region groups",
+    ),
+    "regionGroupType": MessageLookupByLibrary.simpleMessage("Failover type"),
+    "availableRegions": MessageLookupByLibrary.simpleMessage("Available regions"),
   };
 }

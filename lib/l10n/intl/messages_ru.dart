@@ -914,5 +914,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "years": MessageLookupByLibrary.simpleMessage("Лет"),
     "yearsAgo": m14,
     "zh_CN": MessageLookupByLibrary.simpleMessage("Упрощенный китайский"),
+    "regionGroups": MessageLookupByLibrary.simpleMessage("Региональные группы"),
+    "regionGroupsEnable": MessageLookupByLibrary.simpleMessage(
+      "Включить региональные группы",
+    ),
+    "regionGroupType": MessageLookupByLibrary.simpleMessage("Тип отказоустойчивости"),
+    "availableRegions": MessageLookupByLibrary.simpleMessage(
+      "Доступные регионы",
+    ),
   };
 }

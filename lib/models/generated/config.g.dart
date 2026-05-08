@@ -340,6 +340,11 @@ _Config _$ConfigFromJson(Map<String, dynamic> json) => _Config(
   patchClashConfig: json['patchClashConfig'] == null
       ? defaultClashConfig
       : ClashConfig.fromJson(json['patchClashConfig'] as Map<String, dynamic>),
+  regionGroupConfig: json['regionGroupConfig'] == null
+      ? defaultRegionGroupConfig
+      : RegionGroupConfig.fromJson(
+          json['regionGroupConfig'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$ConfigToJson(_Config instance) => <String, dynamic>{
@@ -354,4 +359,5 @@ Map<String, dynamic> _$ConfigToJson(_Config instance) => <String, dynamic>{
   'proxiesStyleProps': instance.proxiesStyleProps,
   'windowProps': instance.windowProps,
   'patchClashConfig': instance.patchClashConfig,
+  'regionGroupConfig': instance.regionGroupConfig,
 };

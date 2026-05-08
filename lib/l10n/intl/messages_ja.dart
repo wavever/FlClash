@@ -662,5 +662,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "years": MessageLookupByLibrary.simpleMessage("年"),
     "yearsAgo": m14,
     "zh_CN": MessageLookupByLibrary.simpleMessage("簡体字中国語"),
+    "regionGroups": MessageLookupByLibrary.simpleMessage("リージョングループ"),
+    "regionGroupsEnable": MessageLookupByLibrary.simpleMessage(
+      "リージョングループを有効にする",
+    ),
+    "regionGroupType": MessageLookupByLibrary.simpleMessage("フェイルオーバータイプ"),
+    "availableRegions": MessageLookupByLibrary.simpleMessage("利用可能なリージョン"),
   };
 }

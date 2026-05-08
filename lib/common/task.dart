@@ -5,10 +5,12 @@ import 'package:archive/archive_io.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/common/region_parser.dart';
 import 'package:fl_clash/database/database.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:flutter/foundation.dart';
+import 'package:yaml/yaml.dart' as yaml_lib;
 import 'package:flutter/services.dart';
 import 'package:path/path.dart';
 
@@ -85,7 +87,7 @@ Future<Map<String, dynamic>> makeRealProfileTask(
 Future<Map<String, dynamic>> _makeRealProfileTask(
   MakeRealProfileState data,
 ) async {
-  final rawConfig = Map.from(data.rawConfig);
+  final rawConfig = Map<String, dynamic>.from(data.rawConfig);
   final realPatchConfig = data.realPatchConfig;
   final profilesPath = data.profilesPath;
   final profileId = data.profileId;
@@ -255,7 +257,76 @@ Future<Map<String, dynamic>> _makeRealProfileTask(
     rules = [...finalAddedRules, ...rules];
   }
   rawConfig['rules'] = rules;
+  _injectRegionGroups(rawConfig, data);
   return Map<String, dynamic>.from(rawConfig);
+}
+
+void _injectRegionGroups(
+  Map<String, dynamic> rawConfig,
+  MakeRealProfileState data,
+) {
+  final config = data.regionGroupConfig;
+  if (config == null || !config.enabled) return;
+
+  final currentProxies = (rawConfig['proxies'] as List?) ?? [];
+  final allProxies = List<Map<String, dynamic>>.from(
+    currentProxies.map((e) => Map<String, dynamic>.from(e as Map)),
+  );
+
+  for (final profile in data.otherProfiles) {
+    final profileId = profile.a;
+    final label = profile.b;
+    try {
+      final file = File('${data.profilesPath}/$profileId.yaml');
+      if (!file.existsSync()) continue;
+      final content = file.readAsStringSync();
+      final doc = yaml_lib.loadYaml(content);
+      if (doc == null || doc is! Map) continue;
+      final proxies = doc['proxies'];
+      if (proxies == null || proxies is! List) continue;
+      for (final proxy in proxies) {
+        if (proxy is! Map) continue;
+        final proxyMap = Map<String, dynamic>.from(proxy);
+        final name = proxyMap['name'] as String?;
+        if (name == null) continue;
+        proxyMap['name'] = '[$label] $name';
+        allProxies.add(proxyMap);
+      }
+    } catch (_) {}
+  }
+
+  final regionMap = parseRegions(allProxies);
+  if (regionMap.isEmpty) return;
+
+  final enabledRegions = config.regionEnabledMap.entries
+      .where((e) => e.value)
+      .map((e) => e.key)
+      .toSet();
+
+  final proxyGroups = (rawConfig['proxy-groups'] as List?) ?? [];
+  final regionGroups = <Map<String, dynamic>>[];
+
+  for (final entry in regionMap.entries) {
+    final code = entry.key;
+    if (!enabledRegions.contains(code)) continue;
+    final proxyNames = entry.value;
+    if (proxyNames.isEmpty) continue;
+
+    final groupType = config.groupType == GroupType.URLTest ? 'url-test' : 'fallback';
+    final testUrl = config.testUrl.isNotEmpty
+        ? config.testUrl
+        : defaultTestUrl;
+
+    regionGroups.add({
+      'name': '${countryCodeToEmoji(code)} $code',
+      'type': groupType,
+      'proxies': proxyNames,
+      'url': testUrl,
+      'interval': 300,
+    });
+  }
+
+  rawConfig['proxy-groups'] = [...regionGroups, ...proxyGroups];
 }
 
 Future<List<String>> shakingProfileTask(

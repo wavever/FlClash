@@ -591,6 +591,60 @@ abstract class _$PatchClashConfig extends $Notifier<ClashConfig> {
   }
 }
 
+@ProviderFor(RegionGroupSetting)
+const regionGroupSettingProvider = RegionGroupSettingProvider._();
+
+final class RegionGroupSettingProvider
+    extends $NotifierProvider<RegionGroupSetting, RegionGroupConfig> {
+  const RegionGroupSettingProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'regionGroupSettingProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$regionGroupSettingHash();
+
+  @$internal
+  @override
+  RegionGroupSetting create() => RegionGroupSetting();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RegionGroupConfig value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RegionGroupConfig>(value),
+    );
+  }
+}
+
+String _$regionGroupSettingHash() =>
+    r'18f8a283cfd29e143355ab44a48ac0018c30b1b7';
+
+abstract class _$RegionGroupSetting extends $Notifier<RegionGroupConfig> {
+  RegionGroupConfig build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final created = build();
+    final ref = this.ref as $Ref<RegionGroupConfig, RegionGroupConfig>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<RegionGroupConfig, RegionGroupConfig>,
+              RegionGroupConfig,
+              Object?,
+              Object?
+            >;
+    element.handleValue(ref, created);
+  }
+}
+
 @ProviderFor(_config)
 const configProvider = _ConfigProvider._();
 
@@ -629,4 +683,4 @@ final class _ConfigProvider extends $FunctionalProvider<Config, Config, Config>
   }
 }
 
-String _$_configHash() => r'17dad8563f5727690a7fd484815e7344e6a46ffa';
+String _$_configHash() => r'923c36306ce51171421d46f3773eb953305fb4ab';

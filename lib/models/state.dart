@@ -10,6 +10,7 @@ import 'common.dart';
 import 'config.dart';
 import 'core.dart';
 import 'profile.dart';
+import 'region_group.dart';
 
 part 'generated/state.freezed.dart';
 part 'generated/state.g.dart';
@@ -348,6 +349,8 @@ abstract class MakeRealProfileState with _$MakeRealProfileState {
     required bool appendSystemDns,
     required List<Rule> addedRules,
     required String defaultUA,
+    RegionGroupConfig? regionGroupConfig,
+    @Default([]) List<VM2<int, String>> otherProfiles,
   }) = _MakeRealProfileState;
 }
 
